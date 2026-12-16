@@ -5,7 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corpus Mysterium - Catálogo de Milagres Eucarísticos</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        /* Garante que o header encolhido fique sempre colado ao topo, sem faixa acima */
+        .corpus-header.is-scrolled {
+            top: 0 !important;
+            transform: none !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -167,6 +174,8 @@
 
     <section class="seccao-catalogo container-editorial">
         <div class="catalogo-heading-card">
+            <span class="catalogo-fita catalogo-fita-esquerda" aria-hidden="true"></span>
+            <span class="catalogo-fita catalogo-fita-direita" aria-hidden="true"></span>
             <span class="catalogo-kicker">Memória e testemunho</span>
             <h2 class="catalogo-titulo">Catálogo de Milagres Eucarísticos</h2>
             <p class="catalogo-subtitulo">Explore relatos preservados ao longo dos séculos, com seus contextos históricos e registros de cada lugar.</p>

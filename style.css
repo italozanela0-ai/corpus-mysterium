@@ -33,6 +33,15 @@ body {
     color: var(--incense-black);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    /* Reserva o espaço do cabeçalho fixo para não cobrir o topo do banner */
+    padding-top: var(--header-height);
+}
+
+/* Garante que os atalhos de navegação fiquem visíveis abaixo do cabeçalho fixo */
+#sobre,
+#linha-do-tempo,
+#galeria-milagres {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 /* ==========================================
@@ -52,6 +61,7 @@ body {
     justify-content: center;
     border-bottom: 1px solid rgba(184, 149, 74, 0.2);
     transform: translateY(0) scale(1);
+    transform-origin: top center;
     transition: top 680ms cubic-bezier(0.2, 0.8, 0.2, 1),
         width 680ms cubic-bezier(0.2, 0.8, 0.2, 1),
         height 680ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -62,7 +72,7 @@ body {
 }
 
 .corpus-header.is-scrolled {
-    top: 14px;
+    top: 0;
     left: 12px;
     width: calc(100% - 24px);
     height: 76px;
@@ -70,7 +80,7 @@ body {
     border-radius: 999px;
     background-color: rgba(243, 235, 221, 0.96);
     box-shadow: 0 12px 34px rgba(23, 21, 19, 0.12);
-    transform: translateY(0) scale(0.98);
+    transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -265,8 +275,9 @@ body {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 300px;
+    width: min(300px, 88vw);
     height: 100vh;
+    height: 100dvh;
     background-color: var(--ivory-eucharistic);
     border-left: 1px solid var(--liturgical-gold);
     z-index: 2000;
@@ -378,35 +389,47 @@ body {
 }
 
 @media (max-width: 480px) {
+    .header-container {
+        padding: 0 1rem;
+    }
+
+    .brand-placeholder {
+        gap: 0.65rem;
+    }
+
+    .brand-symbol {
+        width: 48px;
+        height: 48px;
+    }
+
     .brand-title {
-        font-size: 1.05rem;
+        font-size: 1.02rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
     }
 }
 
 .banner-ceia {
     width: 100%;
-    /* Deixa a altura ajustar-se de forma proporcional e natural à largura do ecrã */
-    height: auto;
-    aspect-ratio: 16 / 9; /* Mantém a proporção exata da pintura panorâmica */
-    background-image: url('imagens/last-supper-jesus-desktop-7qcbirqkfvjuj2x7.jpg'); /* Altere para o nome real da sua imagem */
-    background-size: 100% auto; /* Ocupa 100% da largura e ajusta a altura proporcionalmente */
-    background-position: top center;
+    /* Mantém sempre a proporção exata da pintura (1920x1080), sem cortes */
+    aspect-ratio: 16 / 9;
+    background-image: url('imagens/last-supper-jesus-desktop-7qcbirqkfvjuj2x7.jpg');
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
     margin-bottom: 2rem;
 }
 
-/* 2. Comportamento para o TELEMÓVEL (Mostra até às canelas) */
+/* Em ecrãs pequenos a imagem continua inteira e proporcional, sem cortar cabeças */
 @media (max-width: 768px) {
     .banner-ceia {
-        height: 280px; /* Um bocadinho mais alto para caber até às canelas */
+        aspect-ratio: 16 / 9;
         background-size: cover;
-        /* 
-          O primeiro valor (50%) centrará na horizontal.
-          O segundo valor (30%) desce a imagem um pouco mais, 
-          garantindo que as cabeças continuam visíveis em cima e o corte 
-          só acontece mais abaixo (na zona das canelas/pés).
-        */
-        background-position: 50% 30%; 
+        background-position: center;
+        margin-bottom: 1.5rem;
     }
 }
 
@@ -415,7 +438,7 @@ body {
    ========================================== */
 .miracles-gallery-section {
     background-color: var(--ivory-eucharistic);
-    padding: 4rem 0;
+    padding: 4rem clamp(1rem, 4vw, 2rem);
 }
 
 /* Catálogo com dois cards por fileira e respiro visual */
@@ -500,8 +523,10 @@ body {
 
 .card-meta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 0.35rem 0.75rem;
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -579,12 +604,26 @@ body {
 }
 
 @media (max-width: 650px) {
+    .miracles-gallery-section {
+        padding: 3rem 1rem;
+    }
+
     .miracles-photo-grid {
         grid-template-columns: 1fr; /* 1 coluna em telemóveis */
+        gap: 2rem;
+        margin-top: 2.5rem;
     }
     
     .card-photo-wrapper {
         aspect-ratio: 16 / 9;
+    }
+
+    .card-body {
+        padding: 1.45rem 1.15rem;
+    }
+
+    .card-title {
+        font-size: 1.45rem;
     }
 }
 
@@ -655,23 +694,6 @@ body {
   line-height: 1.75;
 }
 
-.editorial-conteudo p:first-child {
-  max-width: 700px;
-  margin: 0 auto 2rem;
-  text-align: center;
-  font-size: clamp(1.08rem, 1.8vw, 1.22rem);
-}
-
-.editorial-conteudo p:first-child .drop-cap {
-  float: none;
-  display: inline-block;
-  padding: 0;
-  margin-right: 0.08em;
-  font-size: 1.25em;
-  line-height: 1;
-  vertical-align: -0.08em;
-}
-
 @keyframes editorial-arrival {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
@@ -701,13 +723,18 @@ body {
   font-size: 1.1rem;
 }
 
-/* CONTEÚDO E TIPOGRAFIA */
+/* CONTEÚDO E TIPOGRAFIA — padrão único para todos os parágrafos */
 .editorial-conteudo p {
-  text-align: justify; /* Textos longos ficam mais alinhados e organizados */
-  font-size: 1.1rem;
-  line-height: 1.8; /* Espaçamento entre linhas para melhor leitura */
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  text-align: justify;
+  font-size: clamp(1.05rem, 1.7vw, 1.15rem);
+  line-height: 1.8;
   color: #333333;
-  margin-bottom: 1.5rem;
+}
+
+.editorial-conteudo p:last-child {
+  margin-bottom: 0;
 }
 
 /* LETRA CAPITULAR (DROP CAP) */
@@ -758,6 +785,28 @@ body {
 .catalogo-heading-card::after {
   right: 0;
   transform: rotate(180deg);
+}
+
+/* Fitas marcadoras da Bíblia nos dois lados do card */
+.catalogo-fita {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 15px;
+  height: clamp(46px, 6vw, 64px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  filter: drop-shadow(0 2px 2px rgba(23, 21, 19, 0.18));
+  pointer-events: none;
+}
+
+.catalogo-fita-esquerda {
+  left: clamp(1rem, 5vw, 2.5rem);
+  background: linear-gradient(180deg, #6d1420 0%, var(--blood-red) 55%, var(--blood-deep) 100%);
+}
+
+.catalogo-fita-direita {
+  right: clamp(1rem, 5vw, 2.5rem);
+  background: linear-gradient(180deg, #d5b66c 0%, var(--liturgical-gold) 55%, #8a6d2b 100%);
 }
 
 .catalogo-kicker {
@@ -967,6 +1016,7 @@ body {
 .encerramento-visual {
   padding: 2rem clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
   background: #f3ebdd;
+  perspective: 1500px;
 }
 
 .encerramento-imagem {
@@ -979,7 +1029,29 @@ body {
   border: 1px solid rgba(184, 149, 74, 0.45);
   border-radius: 30px;
   background: #171513;
-  box-shadow: 0 24px 70px rgba(23, 21, 19, 0.2);
+  box-shadow:
+    0 12px 24px rgba(23, 21, 19, 0.16),
+    0 32px 72px rgba(23, 21, 19, 0.24),
+    0 60px 120px rgba(23, 21, 19, 0.16);
+  transform: translateY(0) rotateX(0deg) scale(1);
+  transform-origin: center bottom;
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, box-shadow;
+}
+
+/* Moldura interna + vinheta para dar profundidade entre a imagem e a citação */
+.encerramento-imagem::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 0 110px rgba(9, 7, 5, 0.42);
 }
 
 .encerramento-imagem::after {
@@ -987,7 +1059,9 @@ body {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 12, 10, 0.02) 25%, rgba(15, 12, 10, 0.28) 54%, rgba(15, 12, 10, 0.84) 100%);
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(9, 7, 5, 0.35) 100%),
+    linear-gradient(180deg, rgba(15, 12, 10, 0.02) 25%, rgba(15, 12, 10, 0.28) 54%, rgba(15, 12, 10, 0.84) 100%);
 }
 
 .encerramento-imagem > img {
@@ -998,6 +1072,27 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 48%;
+  transform: scale(1.02);
+  filter: brightness(0.95) contrast(1.03);
+  transition:
+    transform 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1200ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .encerramento-imagem:hover {
+    transform: translateY(-6px) rotateX(1.2deg) scale(1.006);
+    box-shadow:
+      0 18px 34px rgba(23, 21, 19, 0.2),
+      0 46px 96px rgba(23, 21, 19, 0.3),
+      0 80px 150px rgba(23, 21, 19, 0.2);
+  }
+
+  .encerramento-imagem:hover > img {
+    transform: scale(1.065);
+    filter: brightness(1) contrast(1.05);
+  }
 }
 
 .encerramento-citacao {
@@ -1135,8 +1230,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .timeline-list::after,
   .timeline-item::before,
-  .timeline-card {
+  .timeline-card,
+  .encerramento-imagem,
+  .encerramento-imagem > img {
     transition: none;
+  }
+
+  .encerramento-imagem:hover {
+    transform: none;
   }
 
   .motion-reveal,
@@ -1149,15 +1250,34 @@ body {
 
 /* RESPONSIVIDADE PARA TELEMÓVEL */
 @media (max-width: 768px) {
+  .seccao-introducao {
+    padding-inline: 1rem;
+  }
+
+  .container-editorial {
+    padding: 0 0.25rem;
+  }
+
   .editorial-titulo {
     font-size: clamp(2rem, 8vw, 2.7rem);
   }
 
   .editorial-header { margin-bottom: 2.25rem; }
 
+  .sacred-divider .line { width: 64px; }
+
   .seccao-catalogo { padding-inline: 1rem; }
 
   .catalogo-heading-card { border-radius: 22px; }
+
+  .catalogo-fita {
+    width: 11px;
+    height: 44px;
+  }
+
+  .catalogo-fita-esquerda { left: 0.9rem; }
+
+  .catalogo-fita-direita { right: 0.9rem; }
 
   .timeline-section { padding-inline: 1rem; }
 

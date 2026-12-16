@@ -5,14 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corpus Mysterium - Catálogo de Milagres Eucarísticos</title>
-
-    <!-- Tipografia Editorial: Cormorant Garamond (Solene) & Inter (Moderna) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,7 +17,7 @@
         <div class="header-container">
             <!-- ESQUERDA: Logo Gravura com Identidade do Projeto -->
             <div class="logo-wrapper">
-                <a href="#" class="brand-placeholder" aria-label="Corpus Mysterium - Início">
+                <a href="index.html" class="brand-placeholder" aria-label="Corpus Mysterium - Início">
                     <span class="brand-symbol" aria-hidden="true">
                         <!-- Logo SVG: Gravura Eucarística em Estilo Prensa Clássica -->
                         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,11 +49,9 @@
             <!-- CENTRO / DIREITA: Navegação Desktop -->
             <nav class="main-nav" aria-label="Navegação Principal">
                 <ul class="nav-list">
-                    <li><a href="#milagres" class="nav-link">Milagres</a></li>
-                    <li><a href="#mapa" class="nav-link">Mapa</a></li>
-                    <li><a href="#linha-do-tempo" class="nav-link">Linha do Tempo</a></li>
+                    <li><a href="#galeria-milagres" class="nav-link">Milagres</a></li>
+                    <li><a href="#linha-do-tempo" class="nav-link">História</a></li>
                     <li><a href="#sobre" class="nav-link">Sobre</a></li>
-                    <li><a href="#fontes" class="nav-link">Fontes</a></li>
                 </ul>
             </nav>
 
@@ -86,11 +76,9 @@
         </div>
         <nav class="drawer-nav">
             <ul>
-                <li><a href="#milagres" class="drawer-link">Milagres</a></li>
-                <li><a href="#mapa" class="drawer-link">Mapa</a></li>
-                <li><a href="#linha-do-tempo" class="drawer-link">Linha do Tempo</a></li>
+                <li><a href="#galeria-milagres" class="drawer-link">Milagres</a></li>
+                <li><a href="#linha-do-tempo" class="drawer-link">História</a></li>
                 <li><a href="#sobre" class="drawer-link">Sobre</a></li>
-                <li><a href="#fontes" class="drawer-link">Fontes</a></li>
             </ul>
         </nav>
         <div class="drawer-footer">
@@ -100,7 +88,7 @@
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
    <div class="banner-ceia"></div>
-    <section class="seccao-introducao">
+    <section id="sobre" class="seccao-introducao">
         <div class="container-editorial">
 
             <!-- TÍTULOS -->
@@ -146,10 +134,44 @@
     </section>
 
     <!-- SEÇÃO SUBSEQUENTE COM MARGEM ADEQUADA -->
+    <section id="linha-do-tempo" class="timeline-section" aria-labelledby="timeline-title">
+        <div class="timeline-inner">
+            <header class="timeline-heading">
+                <span class="editorial-subtitulo">Uma história viva</span>
+                <h2 id="timeline-title">A Igreja através dos séculos</h2>
+                <p>Dos primeiros discípulos à comunidade católica de hoje, uma breve viagem pelos momentos que marcaram sua caminhada.</p>
+            </header>
+
+            <ol class="timeline-list">
+                <li class="timeline-item"><time class="timeline-date" datetime="0030">c. 30 d.C.</time><div class="timeline-card"><h3>Jesus Cristo e Pentecostes</h3><p>Na tradição católica, a Igreja é fundada por Jesus Cristo. Em Pentecostes, os discípulos recebem o Espírito Santo e iniciam publicamente a missão apostólica, a partir da comunidade de Jerusalém.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="0313">313</time><div class="timeline-card"><h3>Édito de Milão</h3><p>Constantino e Licínio estabelecem a liberdade de culto no Império Romano, encerrando a perseguição oficial aos cristãos e permitindo que a Igreja se organize publicamente.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="0325">325</time><div class="timeline-card"><h3>Concílio de Niceia</h3><p>O primeiro concílio ecumênico formula uma confissão comum sobre Jesus Cristo, afirmando sua divindade e respondendo às controvérsias da época.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="0431">431</time><div class="timeline-card"><h3>Concílio de Éfeso</h3><p>O concílio afirma Maria como Mãe de Deus, protegendo a confissão de que Jesus Cristo é uma só pessoa, plenamente divina e humana.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="1054">1054</time><div class="timeline-card"><h3>A ruptura entre Oriente e Ocidente</h3><p>As tensões entre Roma e Constantinopla culminam no cisma que separa as Igrejas do Oriente e do Ocidente. Desde então, diálogos buscam restaurar a comunhão.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="1517">1517</time><div class="timeline-card"><h3>Reforma Protestante</h3><p>Debates sobre doutrina e práticas eclesiais dão início à Reforma no Ocidente e a profundas divisões na cristandade europeia.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="1545">1545–1563</time><div class="timeline-card"><h3>Concílio de Trento</h3><p>Em resposta à crise religiosa do século XVI, o concílio esclarece ensinamentos católicos e promove reformas na formação do clero e na vida da Igreja.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="1869">1869–1870</time><div class="timeline-card"><h3>Concílio Vaticano I</h3><p>O concílio trata da relação entre fé e razão e da autoridade papal. Seus trabalhos são interrompidos em 1870, durante a ocupação de Roma.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="1962">1962–1965</time><div class="timeline-card"><h3>Concílio Vaticano II</h3><p>A Igreja renova a liturgia, aprofunda sua reflexão sobre a própria missão e amplia o diálogo com outras comunidades cristãs e com o mundo contemporâneo.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="2013">2013</time><div class="timeline-card"><h3>Papa Francisco</h3><p>Jorge Mario Bergoglio é eleito o primeiro papa vindo da América Latina e escolhe o nome Francisco, dando novo destaque à simplicidade e ao cuidado com os pobres.</p></div></li>
+                <li class="timeline-item"><time class="timeline-date" datetime="2025">2025–hoje</time><div class="timeline-card"><h3>Leão XIV e a Igreja no presente</h3><p>Robert Francis Prevost é eleito em 8 de maio de 2025 e assume o nome Leão XIV. A Igreja segue sua missão pastoral e evangelizadora em um mundo em transformação.</p></div></li>
+            </ol>
+
+            <footer class="timeline-sources" aria-label="Fontes históricas">
+                <span>Para continuar lendo:</span>
+                <a href="https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_9/paragraph_3_the_church_is_one%2C_holy%2C_catholic%2C_and_apostolic.html" target="_blank" rel="noopener noreferrer">Catecismo da Igreja Católica</a>
+                <a href="https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_cti_20180302_sinodalita_en.html" target="_blank" rel="noopener noreferrer">Comissão Teológica Internacional</a>
+                <a href="https://www.vatican.va/content/leo-xiv/en/biography/documents/biografia_leone-xiv.html" target="_blank" rel="noopener noreferrer">Biografia de Leão XIV</a>
+            </footer>
+        </div>
+    </section>
+
     <section class="seccao-catalogo container-editorial">
-        <h2 class="catalogo-titulo">Catálogo de Milagres Eucarísticos</h2>
-        <p class="catalogo-subtitulo">Clique em qualquer cartão para aceder aos registos históricos, exames médicos e à
-            documentação completa.</p>
+        <div class="catalogo-heading-card">
+            <span class="catalogo-kicker">Memória e testemunho</span>
+            <h2 class="catalogo-titulo">Catálogo de Milagres Eucarísticos</h2>
+            <p class="catalogo-subtitulo">Explore relatos preservados ao longo dos séculos, com seus contextos históricos e registros de cada lugar.</p>
+            <span class="catalogo-ornamento" aria-hidden="true">✦</span>
+        </div>
     </section>
 
     <!-- SEÇÃO DE CARDS EM FILEIRAS DE 3 COM FOTO -->
@@ -159,11 +181,11 @@
                 <span class="section-tag"></span>
             </div>
 
-            <!-- Grelha de 3 Colunas -->
+            <!-- Grelha de dois cards por fileira -->
             <div class="miracles-photo-grid">
 
                 <!-- CARD 1 -->
-                <a href="/milagre lanciano/lanciano.html" class="miracle-photo-card">
+                <a href="milagre%20lanciano/lanciano.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <!-- Substitua o caminho da imagem pelo ficheiro real da foto -->
                         <img src="imagens/milagre-eucaristico-de-lanciano-04.jpg" alt="Relicário do Milagre de Lanciano"
@@ -192,7 +214,7 @@
                 </a>
 
                 <!-- CARD 2 -->
-                <a href="/milagre santarem/santarem.html" class="miracle-photo-card">
+                <a href="milagre%20santarem/santarem.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/maxresdefault.jpg" alt="Santuário do Milagre de Santarém" class="card-photo"
                             loading="lazy">
@@ -220,7 +242,7 @@
                 </a>
 
                 <!-- CARD 3 -->
-                <a href="/milagre bolsena e orvieto/bolsena.html" class="miracle-photo-card">
+                <a href="milagre%20bolsena%20e%20orvieto/bolsena.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/foto12_orvieto.jpg" alt="Corporal de Bolsena e Orvieto" class="card-photo"
                             loading="lazy">
@@ -248,9 +270,9 @@
                 </a>
 
                 <!-- CARD 4 -->
-                <a href="/milagre daroca/daroca.html" class="miracle-photo-card">
+                <a href="milagre%20daroca/daroca.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
-                        <img src="imagens/O-milagre-eucarístico-de-Daroca.jpg" alt="Sagradas Hóstias de Daroca"
+                        <img src="imagens/O-milagre-eucar%C3%ADstico-de-Daroca.jpg" alt="Sagradas Hóstias de Daroca"
                             class="card-photo" loading="lazy">
                         <span class="card-badge">1239 d.C.</span>
                     </div>
@@ -276,7 +298,7 @@
                 </a>
 
                 <!-- CARD 5 -->
-                <a href="/milagre buenos aires/buenosaires.html" class="miracle-photo-card">
+                <a href="milagre%20buenos%20aires/buenosaires.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/images.jpg" alt="Análise do Milagre de Buenos Aires" class="card-photo"
                             loading="lazy">
@@ -304,7 +326,7 @@
                 </a>
 
                 <!-- CARD 6 -->
-                <a href="/milagre de Sokółka/Sokółka.html" class="miracle-photo-card">
+                <a href="milagre%20de%20Sok%C3%B3%C5%82ka/Sok%C3%B3%C5%82ka.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/WEB3-SOKOLKA-MIRACLE-EUCHARIST-BODY.webp"
                             alt="Exame Histopatológico de Sokółka" class="card-photo" loading="lazy">
@@ -332,7 +354,7 @@
                 </a>
 
                 <!-- 1. Cascia -->
-                <a href="/milagre cascia/cascia.html" class="miracle-photo-card">
+                <a href="milagre%20cascia/cascia.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/cassia.gif" alt="Milagre Eucarístico de Cascia" class="card-photo"
                             loading="lazy">
@@ -360,7 +382,7 @@
                 </a>
 
                 <!-- 2. Siena -->
-                <a href="/milagre de siena/siena.html" class="miracle-photo-card">
+                <a href="milagre%20de%20siena/siena.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/siena.jpg" alt="Milagre Eucarístico de Siena" class="card-photo"
                             loading="lazy">
@@ -388,7 +410,7 @@
                 </a>
 
                 <!-- 3. Ferrara -->
-                <a href="/milagre de ferrara/ferrara.html" class="miracle-photo-card">
+                <a href="milagre%20de%20ferrara/ferrara.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/ferrara.jpg" alt="Milagre Eucarístico de Ferrara" class="card-photo"
                             loading="lazy">
@@ -416,7 +438,7 @@
                 </a>
 
                 <!-- 4. Legnica -->
-                <a href="/milagre de legnica/legnica.html" class="miracle-photo-card">
+                <a href="milagre%20de%20legnica/legnica.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/legnica.webp" alt="Milagre Eucarístico de Legnica" class="card-photo"
                             loading="lazy">
@@ -444,7 +466,7 @@
                 </a>
 
                 <!-- 5. Blanot -->
-                <a href="/milagre de blanot/blanot.html" class="miracle-photo-card">
+                <a href="milagre%20de%20blanot/blanot.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/blanot_1.JPG" alt="Milagre Eucarístico de Blanot" class="card-photo"
                             loading="lazy">
@@ -472,9 +494,9 @@
                 </a>
 
                 <!-- 6. Alatri -->
-                <a href="/milagre de alatri/alatri.html" class="miracle-photo-card">
+                <a href="milagre%20de%20alatri/alatri.html" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
-                        <img src="imagens/alatri.jpg" alt="Milagre Eucarístico de Alatri" class="card-photo"
+                        <img src="https://www.ciociariaintour.it/wp-content/uploads/2017/03/ALATRI_MIRACOLO_OSTIA_OK.jpg" alt="Relíquia do Milagre Eucarístico de Alatri, preservada em uma custódia" class="card-photo"
                             loading="lazy">
                         <span class="card-badge">1228 d.C.</span>
                     </div>
@@ -502,6 +524,37 @@
             </div>
         </div>
     </section>
+
+    <section class="encerramento-visual" aria-label="Mensagem de Carlo Acutis">
+        <figure class="encerramento-imagem">
+            <img src="imagens/igreja-final.jpg"
+                alt="Interior de uma igreja, com o altar iluminado sob uma grande abóbada decorada"
+                width="2400" height="1602" loading="lazy">
+            <figcaption class="encerramento-citacao">
+                <span class="citacao-simbolo" aria-hidden="true">✦</span>
+                <blockquote>“A Eucaristia é a minha autoestrada para o Céu.”</blockquote>
+                <p>São Carlo Acutis</p>
+            </figcaption>
+        </figure>
+    </section>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <a class="footer-brand" href="index.html">Corpus Mysterium</a>
+            <p class="footer-caption">Milagres Eucarísticos · Patrimônio histórico e espiritual</p>
+            <nav class="footer-social" aria-label="Redes sociais">
+                <a href="https://wa.me/5527998093327" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.8 9.8 0 1 1 12.1 21.8Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.5-1.7-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4Z"/></svg>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://github.com/italozanela0-ai/corpus-mysterium" target="_blank" rel="noopener noreferrer" aria-label="Veja o projeto no GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.5-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 .1.78 2.47 3.24 1.77.1-.73.4-1.24.72-1.52-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </nav>
+            <p class="footer-copyright">© <span id="footerYear">2026</span> Corpus Mysterium</p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>

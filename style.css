@@ -40,7 +40,8 @@ body {
 /* Garante que os atalhos de navegação fiquem visíveis abaixo do cabeçalho fixo */
 #sobre,
 #linha-do-tempo,
-#galeria-milagres {
+#galeria-milagres,
+.miracle-photo-card {
     scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
@@ -72,9 +73,9 @@ body {
 }
 
 .corpus-header.is-scrolled {
-    top: 0;
-    left: 12px;
-    width: calc(100% - 24px);
+    top: 16px;
+    left: 16px;
+    width: calc(100% - 32px);
     height: 76px;
     border: 1px solid rgba(184, 149, 74, 0.28);
     border-radius: 999px;

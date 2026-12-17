@@ -10,6 +10,7 @@
 
 <body>
 
+    <!-- CABEÇALHO OFICIAL COM A SUA LOGO E NOME CORRETOS -->
     <header class="corpus-header">
         <div class="sacred-atmosphere" aria-hidden="true"></div>
 
@@ -17,10 +18,11 @@
             <div class="logo-wrapper">
                 <a href="../index.html" class="brand-placeholder" aria-label="Corpus Mysterium - Início">
                     <span class="brand-symbol" aria-hidden="true">
+                        <!-- SUA LOGO SVG ORIGINAL -->
                         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g stroke="#B8954A" stroke-linecap="round">
                                 <path d="M20 2V6M20 34V38M2 20H6M34 20H38" stroke-width="1.8" />
-                                <path d="M7.27 7.27L10.1 10.1M29.9 29.9L32.73 32.73M7.27 32.73L10.1 29.9M29.9 10.1L32.73 7.27" stroke-width="1.2" />
+                                <path d="M7.27 7.27L10.1 10.1M29.9 29.9M32.73 32.73M7.27 32.73L10.1 29.9M29.9 10.1L32.73 7.27" stroke-width="1.2" />
                                 <path d="M20 8V10M20 30V32M8 20H10M30 20H32" stroke-width="0.8" />
                             </g>
                             <circle cx="20" cy="20" r="9.5" stroke="#B8954A" stroke-width="1.2" />
@@ -35,16 +37,18 @@
                     </div>
                 </a>
             </div>
+
             <nav class="main-nav" aria-label="Navegação Principal">
                 <ul class="nav-list">
                     <li><a href="../index.html" class="nav-link">Início</a></li>
                 </ul>
             </nav>
         </div>
+
         <div class="sacred-bottom-border" aria-hidden="true"></div>
     </header>
 
-    <!-- Conteúdo editorial do Milagre de Bolsena e Orvieto -->
+    <!-- CONTEÚDO EDITORIAL DO MILAGRE DE BOLSENA E ORVIETO -->
     <main style="padding-top: calc(var(--header-height) + 2rem);">
         <section class="seccao-introducao">
             <div class="container-editorial">
@@ -63,14 +67,29 @@
 
                 <article class="editorial-conteudo">
                     <p>
-                        Segundo o registro apresentado no catálogo, gotas de sangue imprimiram-se no corporal de
-                        linho durante o milagre de Bolsena, associado à instituição da Solenidade de Corpus Christi.
+                        <span class="drop-cap">N</span>o verão de 1263, um sacerdote boêmio chamado Pedro de Praga, atormentado por dúvidas sobre a Presença Real de Cristo na Eucaristia, peregrinou a Roma em busca de confirmação para a sua fé. No caminho de volta, ao passar por Bolsena, os questionamentos voltaram a assolá-lo. Foi então que celebrou a Santa Missa na igreja de Santa Cristina e, no momento da consagração, a Hóstia começou a sangrar, manchando o corporal de linho e as pedras do altar.
                     </p>
-                    <p>A documentação detalhada deste registro ainda está em preparação.</p>
-                    <div style="margin-top: 3.5rem; text-align: center;">
-                        <a href="../index.html#galeria-milagres" class="card-action"
-                            style="display: inline-flex; border: 1px solid var(--liturgical-gold); padding: 0.9rem 1.8rem; border-radius: 4px; background: var(--pure-white); text-decoration: none;">
-                            ← Voltar para o Catálogo de Milagres
+                    <p>
+                        Tomado de temor, o sacerdote envolveu a Hóstia no corporal e partiu para Orvieto, onde residia o Papa Urbano IV. O pontífice enviou o bispo de Orvieto a Bolsena para recolher as relíquias e verificar o ocorrido. Reconhecido o prodígio, o Papa determinou que o corporal fosse conduzido solenemente para Orvieto.
+                    </p>
+
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--blood-deep); margin: 2.5rem 0 1rem 0;">A Origem da Solenidade de Corpus Christi</h3>
+                    <p>
+                        Para perpetuar a memória do milagre, o Papa Urbano IV estendeu a toda a Igreja a solenidade de Corpus Christi, instituída pela bula <em>Transiturus de hoc mundo</em>, de 11 de agosto de 1264, fixando-a para a quinta-feira após o Domingo da Santíssima Trindade. Segundo a tradição, o pontífice confiou a São Tomás de Aquino a composição dos textos litúrgicos da festa, entre os quais hinos ainda hoje entoados, como o <em>Tantum Ergo</em> e o <em>Lauda Sion</em>.
+                    </p>
+                    <p>
+                        O corporal manchado de sangue permanece conservado na Capela do Corporal da Catedral de Orvieto, dentro de um precioso relicário executado no século XIV. Em Bolsena, a Basílica de Santa Cristina guarda o altar onde teria ocorrido o prodígio e as lajes de mármore marcadas por gotas de sangue, atraindo peregrinos de todo o mundo.
+                    </p>
+
+                    <div class="back-catalog-wrapper">
+                        <a href="../index.html#milagre-bolsena" class="back-catalog-btn">
+                            <span class="back-catalog-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                                    <polyline points="12 19 5 12 12 5"></polyline>
+                                </svg>
+                            </span>
+                            <span class="back-catalog-label">Voltar para o Catálogo de Milagres</span>
                         </a>
                     </div>
                 </article>
@@ -79,7 +98,7 @@
         </section>
     </main>
 
-    <!-- Rodapé -->
+    <!-- FOOTER -->
     <footer style="background-color: var(--incense-black); color: var(--ivory-eucharistic); text-align: center; padding: 2.5rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;">
         Corpus Mysterium &middot; Patrimônio Histórico e Científico
     </footer>

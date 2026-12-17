@@ -5,14 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corpus Mysterium - Catálogo de Milagres Eucarísticos</title>
-    <link rel="stylesheet" href="style.css?v=3">
-    <style>
-        /* Garante que o header encolhido fique sempre colado ao topo, sem faixa acima */
-        .corpus-header.is-scrolled {
-            top: 0 !important;
-            transform: none !important;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -185,16 +178,11 @@
 
     <!-- SEÇÃO DE CARDS EM FILEIRAS DE 3 COM FOTO -->
     <section id="galeria-milagres" class="miracles-gallery-section">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="section-tag"></span>
-            </div>
-
-            <!-- Grelha de dois cards por fileira -->
-            <div class="miracles-photo-grid">
+        <!-- Grelha de dois cards por fileira -->
+        <div class="miracles-photo-grid">
 
                 <!-- CARD 1 -->
-                <a href="milagre%20lanciano/lanciano.html" class="miracle-photo-card">
+                <a href="milagre%20lanciano/lanciano.html" id="milagre-lanciano" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <!-- Substitua o caminho da imagem pelo ficheiro real da foto -->
                         <img src="imagens/milagre-eucaristico-de-lanciano-04.jpg" alt="Relicário do Milagre de Lanciano"
@@ -223,7 +211,7 @@
                 </a>
 
                 <!-- CARD 2 -->
-                <a href="milagre%20santarem/santarem.html" class="miracle-photo-card">
+                <a href="milagre%20santarem/santarem.html" id="milagre-santarem" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/maxresdefault.jpg" alt="Santuário do Milagre de Santarém" class="card-photo"
                             loading="lazy">
@@ -251,7 +239,7 @@
                 </a>
 
                 <!-- CARD 3 -->
-                <a href="milagre%20bolsena%20e%20orvieto/bolsena.html" class="miracle-photo-card">
+                <a href="milagre%20bolsena%20e%20orvieto/bolsena.html" id="milagre-bolsena" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/foto12_orvieto.jpg" alt="Corporal de Bolsena e Orvieto" class="card-photo"
                             loading="lazy">
@@ -279,7 +267,7 @@
                 </a>
 
                 <!-- CARD 4 -->
-                <a href="milagre%20daroca/daroca.html" class="miracle-photo-card">
+                <a href="milagre%20daroca/daroca.html" id="milagre-daroca" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/O-milagre-eucar%C3%ADstico-de-Daroca.jpg" alt="Sagradas Hóstias de Daroca"
                             class="card-photo" loading="lazy">
@@ -307,7 +295,7 @@
                 </a>
 
                 <!-- CARD 5 -->
-                <a href="milagre%20buenos%20aires/buenosaires.html" class="miracle-photo-card">
+                <a href="milagre%20buenos%20aires/buenosaires.html" id="milagre-buenos-aires" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/images.jpg" alt="Análise do Milagre de Buenos Aires" class="card-photo"
                             loading="lazy">
@@ -335,7 +323,7 @@
                 </a>
 
                 <!-- CARD 6 -->
-                <a href="milagre%20de%20Sok%C3%B3%C5%82ka/Sok%C3%B3%C5%82ka.html" class="miracle-photo-card">
+                <a href="milagre%20de%20Sok%C3%B3%C5%82ka/Sok%C3%B3%C5%82ka.html" id="milagre-sokolka" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/WEB3-SOKOLKA-MIRACLE-EUCHARIST-BODY.webp"
                             alt="Exame Histopatológico de Sokółka" class="card-photo" loading="lazy">
@@ -363,7 +351,7 @@
                 </a>
 
                 <!-- 1. Cascia -->
-                <a href="milagre%20cascia/cascia.html" class="miracle-photo-card">
+                <a href="milagre%20cascia/cascia.html" id="milagre-cascia" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/cassia.gif" alt="Milagre Eucarístico de Cascia" class="card-photo"
                             loading="lazy">
@@ -391,7 +379,7 @@
                 </a>
 
                 <!-- 2. Siena -->
-                <a href="milagre%20de%20siena/siena.html" class="miracle-photo-card">
+                <a href="milagre%20de%20siena/siena.html" id="milagre-siena" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/siena.jpg" alt="Milagre Eucarístico de Siena" class="card-photo"
                             loading="lazy">
@@ -419,7 +407,7 @@
                 </a>
 
                 <!-- 3. Ferrara -->
-                <a href="milagre%20de%20ferrara/ferrara.html" class="miracle-photo-card">
+                <a href="milagre%20de%20ferrara/ferrara.html" id="milagre-ferrara" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/ferrara.jpg" alt="Milagre Eucarístico de Ferrara" class="card-photo"
                             loading="lazy">
@@ -447,7 +435,7 @@
                 </a>
 
                 <!-- 4. Legnica -->
-                <a href="milagre%20de%20legnica/legnica.html" class="miracle-photo-card">
+                <a href="milagre%20de%20legnica/legnica.html" id="milagre-legnica" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/legnica.webp" alt="Milagre Eucarístico de Legnica" class="card-photo"
                             loading="lazy">
@@ -475,7 +463,7 @@
                 </a>
 
                 <!-- 5. Blanot -->
-                <a href="milagre%20de%20blanot/blanot.html" class="miracle-photo-card">
+                <a href="milagre%20de%20blanot/blanot.html" id="milagre-blanot" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="imagens/blanot_1.JPG" alt="Milagre Eucarístico de Blanot" class="card-photo"
                             loading="lazy">
@@ -503,7 +491,7 @@
                 </a>
 
                 <!-- 6. Alatri -->
-                <a href="milagre%20de%20alatri/alatri.html" class="miracle-photo-card">
+                <a href="milagre%20de%20alatri/alatri.html" id="milagre-alatri" class="miracle-photo-card">
                     <div class="card-photo-wrapper">
                         <img src="https://www.ciociariaintour.it/wp-content/uploads/2017/03/ALATRI_MIRACOLO_OSTIA_OK.jpg" alt="Relíquia do Milagre Eucarístico de Alatri, preservada em uma custódia" class="card-photo"
                             loading="lazy">
@@ -530,7 +518,6 @@
                     </div>
                 </a>
 
-            </div>
         </div>
     </section>
 

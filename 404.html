@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <title>Página não encontrada (404) - Corpus Mysterium</title>
+    <script>
+        // Entrada exigida pelo GitHub Pages na raiz: encaminha para a pasta da página 404
+        // preservando o endereço que o visitante tentou abrir.
+        (function () {
+            var segments = window.location.pathname.split('/').filter(Boolean);
+            var repoIndex = segments.indexOf('corpus-mysterium');
+            var target;
+
+            if (window.location.protocol === 'file:') {
+                target = 'erro%20404/404.html';
+            } else if (repoIndex >= 0) {
+                target = '/' + segments.slice(0, repoIndex + 1).join('/') + '/erro%20404/404.html';
+            } else {
+                target = '/erro%20404/404.html';
+            }
+
+            var requested = window.location.pathname + window.location.search;
+            window.location.replace(target + '?from=' + encodeURIComponent(requested));
+        })();
+    </script>
+</head>
+
+<body>
+    <p>Página não encontrada. <a href="erro%20404/404.html">Abrir a página de erro</a>.</p>
+</body>
+
+</html>

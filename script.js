@@ -2,6 +2,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const footerYear = document.getElementById('footerYear');
     if (footerYear) footerYear.textContent = new Date().getFullYear();
 
+    const notFoundPath = document.getElementById('notFoundPath');
+    if (notFoundPath) {
+        const requestedFrom = new URLSearchParams(window.location.search).get('from');
+        const requested = requestedFrom || (window.location.pathname + window.location.search);
+        try {
+            notFoundPath.textContent = decodeURIComponent(requested);
+        } catch (error) {
+            notFoundPath.textContent = requested;
+        }
+    }
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!reduceMotion && 'IntersectionObserver' in window) {

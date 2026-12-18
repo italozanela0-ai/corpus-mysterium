@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corpus Mysterium - Catálogo de Milagres Eucarísticos</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
@@ -51,6 +52,7 @@
                 <ul class="nav-list">
                     <li><a href="#galeria-milagres" class="nav-link">Milagres</a></li>
                     <li><a href="#linha-do-tempo" class="nav-link">História</a></li>
+                    <li><a href="#mapa-milagres" class="nav-link">Mapa</a></li>
                     <li><a href="#sobre" class="nav-link">Sobre</a></li>
                 </ul>
             </nav>
@@ -78,6 +80,7 @@
             <ul>
                 <li><a href="#galeria-milagres" class="drawer-link">Milagres</a></li>
                 <li><a href="#linha-do-tempo" class="drawer-link">História</a></li>
+                <li><a href="#mapa-milagres" class="drawer-link">Mapa</a></li>
                 <li><a href="#sobre" class="drawer-link">Sobre</a></li>
             </ul>
         </nav>
@@ -521,6 +524,41 @@
         </div>
     </section>
 
+    <!-- MAPA INTERATIVO: ONDE CADA MILAGRE FOI REGISTRADO -->
+    <section id="mapa-milagres" class="mapa-section" aria-labelledby="mapa-titulo">
+        <div class="mapa-inner">
+            <header class="mapa-heading">
+                <span class="editorial-subtitulo">Geografia da fé</span>
+                <h2 id="mapa-titulo">Onde cada milagre foi registrado</h2>
+                <p>Explore no mapa os lugares que preservam a memória de cada acontecimento e selecione um
+                    ponto para abrir a documentação completa.</p>
+            </header>
+
+            <div class="mapa-layout">
+                <div class="mapa-frame">
+                    <div id="mapa-eucaristico" class="mapa-canvas" role="application"
+                        aria-label="Mapa interativo com a localização dos milagres eucarísticos"></div>
+                    <p class="mapa-instrucao" aria-hidden="true">Arraste para explorar &middot; use os botões + e − para ampliar</p>
+                </div>
+
+                <aside class="mapa-painel" aria-label="Locais dos milagres">
+                    <div class="mapa-painel-topo">
+                        <span class="mapa-painel-titulo" id="mapaResumo">12 milagres &middot; 6 países</span>
+                        <button type="button" class="mapa-reset" id="mapaReset">Ver todos</button>
+                    </div>
+                    <ul class="mapa-lista" id="mapaLista"></ul>
+                </aside>
+            </div>
+
+            <p class="mapa-creditos">
+                Mapa interativo com
+                <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>
+                &middot; Dados cartográficos &copy;
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+            </p>
+        </div>
+    </section>
+
     <section class="encerramento-visual" aria-label="Mensagem de Carlo Acutis">
         <figure class="encerramento-imagem">
             <img src="imagens/igreja-final.jpg"
@@ -552,6 +590,7 @@
         </div>
     </footer>
 
+    <script src="vendor/leaflet/leaflet.js"></script>
     <script src="script.js"></script>
 </body>
 
